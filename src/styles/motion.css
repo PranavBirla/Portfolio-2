@@ -1,0 +1,68 @@
+/* ==========================================================================
+   Motion & CSS 3D Utilities
+   Prepared for Phases 3–6 (Hero masks, Flip heading, Horizontal Cylinder).
+   Avoid overflow: hidden on preserve-3d ancestors and blur inside 3D faces.
+   ========================================================================== */
+
+.perspective-text {
+  perspective: 900px;
+}
+
+.perspective-cylinder {
+  perspective: 1600px;
+  perspective-origin: 50% 50%;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.gpu-layer {
+  transform: translate3d(0, 0, 0);
+}
+
+/* Reserved aspect-ratio placeholder shimmer kept strictly editorial & calm */
+.placeholder-grid {
+  background-image:
+    linear-gradient(to right, rgba(25, 27, 22, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(25, 27, 22, 0.045) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.placeholder-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Native horizontal carousel scrollbar suppression */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Subtle content cross-fade on active project change */
+@keyframes panel-reveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-panel-reveal {
+  animation: panel-reveal 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
