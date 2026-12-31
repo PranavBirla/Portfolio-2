@@ -1,6 +1,7 @@
 import { Icon } from '@/components/ui';
 import { siteConfig } from '@/config/site';
 import { usePrefersReducedMotion } from '@/hooks';
+import { smoothScrollToSection } from '@/lib/smoothScroll';
 
 /**
  * Layer 3 (z-30): Minimal editorial identity metadata and scroll indicator.
@@ -14,12 +15,7 @@ export function HeroMetaOverlay() {
 
   const handleScrollToWork = (event: React.MouseEvent<HTMLAnchorElement>) => {
     event.preventDefault();
-    const target = document.getElementById('work');
-    if (!target) {
-      return;
-    }
-    target.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
-    window.history.replaceState(null, '', '#work');
+    smoothScrollToSection('work', reducedMotion);
   };
 
   return (
@@ -66,7 +62,7 @@ export function HeroMetaOverlay() {
             data-hero-meta-item
             className="flex flex-col items-end gap-5 text-right will-change-transform"
           >
-            <div className="flex flex-col gap-0.5 font-display text-sm font-bold uppercase tracking-[0.14em] text-text-primary lg:text-[0.95rem]">
+            <div className="flex flex-col gap-0.5 font-body text-sm font-bold uppercase tracking-[0.14em] text-text-primary lg:text-[0.95rem]">
               <span>{roleLineOne}</span>
               <span className="flex items-center justify-end gap-2">
                 <span aria-hidden="true" className="h-px w-5 bg-accent" />
@@ -95,7 +91,7 @@ export function HeroMetaOverlay() {
           data-hero-meta-item
           className="flex h-[6.25rem] items-center justify-between gap-4 border-t border-border-hairline bg-bg-primary md:hidden will-change-transform"
         >
-          <div className="flex flex-col gap-0.5 font-display text-[0.72rem] font-bold uppercase tracking-[0.12em] text-text-primary">
+          <div className="flex flex-col gap-0.5 font-body text-[0.72rem] font-bold uppercase tracking-[0.12em] text-text-primary">
             <span>{roleLineOne}</span>
             <span className="flex items-center gap-1.5 text-text-muted">
               <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-accent shrink-0" />

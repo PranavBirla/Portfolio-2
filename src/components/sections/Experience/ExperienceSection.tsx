@@ -8,8 +8,8 @@ import { TimelineList } from './TimelineList';
 
 /**
  * Section 03 — Experience & The Last Commit.
- * Combines a calm light editorial timeline with a distinct full-bleed
- * dark Navy (#17365D) chapter for the founded organization.
+ * Combines a calm light editorial timeline with a distinct dark,
+ * dimensional chapter for the founded organization.
  */
 export function ExperienceSection() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -93,7 +93,7 @@ export function ExperienceSection() {
         <TimelineList entries={experienceData} />
       </div>
 
-      {/* Part B: Independent Organization Chapter (Dark Navy #17365D) */}
+      {/* Part B: Independent dark organization chapter */}
       <TheLastCommitBlock data={theLastCommitData} />
     </section>
   );

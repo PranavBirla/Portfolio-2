@@ -12,13 +12,13 @@ export const themeConfig: ThemeConfig = {
     textPrimary: '#191B16',
     textMuted: '#5C6068',
     borderMuted: '#777B83',
-    navy: '#17365D',
+    royal: '#4169E1',
     accent: '#F36631',
     accentInk: '#191B16',
     white: '#FFFFFF',
   },
   fonts: {
-    display: 'Manrope Variable',
+    display: 'Gued',
     body: 'DM Sans Variable',
   },
 };

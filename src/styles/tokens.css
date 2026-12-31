@@ -3,6 +3,22 @@
    Single source of truth for colors, typography, spacing, radii & layers.
    ========================================================================== */
 
+@font-face {
+  font-family: 'Gued';
+  src: url('/fonts/gued-bold.otf') format('opentype');
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Brogetta';
+  src: url('/fonts/BROGETTA-Regular.otf') format('opentype');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
 :root {
   /* Core Palette (PRD §2.3 + approved WCAG AA contrast updates) */
   --color-bg-primary: #F7F7F2;
@@ -10,7 +26,7 @@
   --color-text-primary: #191B16;
   --color-text-muted: #5C6068;     /* ~5.85:1 on #F7F7F2, ~5.38:1 on #EDEDE7 */
   --color-border-muted: #777B83;   /* Borders, dividers & decorative accents only */
-  --color-navy: #17365D;
+  --color-royal: #4169E1;          /* The Last Commit Royal Blue */
   --color-accent: #F36631;         /* TLC Orange — accents, active states, buttons */
   --color-accent-ink: #191B16;     /* Dark text on orange buttons (~5.56:1 AA) */
   --color-white: #FFFFFF;
@@ -20,14 +36,14 @@
   --color-surface-subtle: #E5E5DE;
   --color-border-hairline: rgba(25, 27, 22, 0.12);
   --color-border-strong: rgba(25, 27, 22, 0.24);
-  --color-navy-surface: #122C4D;
-  --color-navy-border: rgba(255, 255, 255, 0.14);
-  --color-navy-muted: rgba(247, 247, 242, 0.78);
+  --color-royal-surface: #3459CC;
+  --color-royal-border: rgba(255, 255, 255, 0.24);
+  --color-royal-muted: rgba(255, 255, 255, 0.88);
   --color-scrim: rgba(25, 27, 22, 0.72);
   --color-focus-ring: #F36631;
 
   /* Centralized Typography (swap fonts here without touching components) */
-  --font-display: 'Manrope Variable', 'Manrope', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: 'Gued', 'DM Sans Variable', 'DM Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-body: 'DM Sans Variable', 'DM Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
 

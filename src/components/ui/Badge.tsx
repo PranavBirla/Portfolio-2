@@ -2,7 +2,7 @@ import type { HTMLAttributes, ReactNode } from 'react';
 import { cn } from '@/lib/cn';
 import type { ProjectStatus } from '@/types/portfolio';
 
-export type BadgeTone = 'neutral' | 'accent' | 'navy' | 'live' | 'in-development' | 'demonstration';
+export type BadgeTone = 'neutral' | 'accent' | 'royal' | 'live' | 'in-development' | 'demonstration';
 
 export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
   tone?: BadgeTone;
@@ -14,16 +14,16 @@ export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
 const lightToneStyles: Record<BadgeTone, string> = {
   neutral: 'bg-bg-secondary text-text-muted border-border-hairline',
   accent: 'bg-accent text-accent-ink border-transparent',
-  navy: 'bg-navy text-white border-transparent',
+  royal: 'bg-royal text-white border-transparent',
   live: 'bg-bg-secondary text-text-primary border-border-strong',
   'in-development': 'bg-bg-secondary text-text-primary border-accent/50',
-  demonstration: 'bg-bg-secondary text-text-primary border-navy/40',
+  demonstration: 'bg-bg-secondary text-text-primary border-royal/45',
 };
 
 const darkToneStyles: Record<BadgeTone, string> = {
   neutral: 'bg-[#19232D] text-[#F7F7F2]/80 border-white/18',
   accent: 'bg-accent text-accent-ink border-transparent',
-  navy: 'bg-navy text-white border-white/20',
+  royal: 'bg-royal text-white border-white/25',
   live: 'bg-[#19232D] text-[#F7F7F2] border-white/22',
   'in-development': 'bg-[#19232D] text-[#F7F7F2] border-accent/60',
   demonstration: 'bg-[#19232D] text-[#F7F7F2] border-white/30',
@@ -32,7 +32,7 @@ const darkToneStyles: Record<BadgeTone, string> = {
 const dotColors: Record<BadgeTone, string> = {
   neutral: 'bg-border-muted',
   accent: 'bg-accent-ink',
-  navy: 'bg-accent',
+  royal: 'bg-accent',
   live: 'bg-accent',
   'in-development': 'bg-[#F36631]',
   demonstration: 'bg-[#9CB4CE]',

@@ -172,8 +172,8 @@ export function ProjectCarouselMobile({
             className={cn(
               'relative flex w-[84vw] max-w-[390px] shrink-0 snap-center flex-col overflow-hidden rounded-lg border text-left transition-[border-color,background-color,opacity,box-shadow] duration-200 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent',
               isActive
-                ? 'border-white/35 bg-[#F7F7F2] opacity-100 shadow-[0_20px_48px_rgba(0,0,0,0.42)]'
-                : 'border-white/15 bg-[#D8DDE2] opacity-82',
+                ? 'border-text-primary/20 bg-white opacity-100 shadow-subtle'
+                : 'border-border-hairline bg-[#FDFDF9] opacity-78',
             )}
           >
             <span
@@ -190,8 +190,15 @@ export function ProjectCarouselMobile({
                 placeholderLabel={primaryMedia?.placeholderLabel ?? project.name}
                 placeholderMeta={project.index}
                 placeholderVariant={primaryMedia?.kind === 'video' ? 'video' : 'project'}
-                aspectRatio="16 / 10"
-                className="rounded-md"
+                aspectRatio={primaryMedia?.kind === 'image' ? primaryMedia.placeholderRatio : '16 / 9'}
+                className={cn(
+                  'rounded-md bg-[#EFECE5]',
+                  project.id === 'gridsift'
+                    ? 'mx-auto h-[300px] w-[205px]'
+                    : project.id === 'tlc-bot'
+                      ? 'h-[190px] w-full'
+                      : 'h-[190px] w-full',
+                )}
               />
             </div>
 

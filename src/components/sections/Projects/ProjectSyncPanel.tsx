@@ -12,9 +12,7 @@ export interface ProjectSyncPanelProps {
 }
 
 /**
- * Synchronized active-product metadata band below the cylinder / carousel.
- * Keeps title, status, category, description, CTA, arrows and dot controls
- * strictly locked to the active index.
+ * Warm editorial active-product metadata band synchronized with the gallery.
  */
 export function ProjectSyncPanel({
   projects,
@@ -34,7 +32,7 @@ export function ProjectSyncPanel({
 
   return (
     <div className="editorial-container">
-      <div className="flex flex-col gap-6 border-t border-white/12 pt-6 lg:grid lg:grid-cols-12 lg:items-end lg:gap-8">
+      <div className="flex flex-col gap-6 border-t border-border-hairline pt-6 lg:grid lg:grid-cols-12 lg:items-end lg:gap-8">
         {/* Active Product Copy */}
         <div
           key={project.id}
@@ -42,26 +40,22 @@ export function ProjectSyncPanel({
           aria-live="polite"
         >
           <div className="flex flex-wrap items-center gap-3">
-            <span className="tabular-nums font-mono text-xs font-semibold tracking-[0.1em] text-accent">
+            <span className="tabular-nums font-mono text-xs font-semibold tracking-[0.1em] text-text-muted">
               {project.index} / 0{projects.length}
             </span>
-            <Badge
-              tone={statusToBadgeTone(project.status)}
-              surface="dark"
-              withDot
-            >
+            <Badge tone={statusToBadgeTone(project.status)} withDot>
               {project.statusLabel}
             </Badge>
-            <span className="font-body text-xs font-medium uppercase tracking-[0.1em] text-[#F7F7F2]/72">
+            <span className="font-body text-xs font-medium uppercase tracking-[0.1em] text-text-muted">
               {project.category}
             </span>
           </div>
 
-          <h3 className="font-display-tight text-[clamp(1.65rem,3vw,2.5rem)] font-bold text-[#F7F7F2]">
+          <h3 className="font-display-tight text-[clamp(1.65rem,3vw,2.5rem)] font-bold text-text-primary">
             {project.name}
           </h3>
 
-          <p className="max-w-2xl font-body text-sm leading-relaxed text-[#F7F7F2]/78 sm:text-[0.975rem]">
+          <p className="max-w-2xl font-body text-sm leading-relaxed text-text-muted sm:text-[0.975rem]">
             {project.shortDescription}
           </p>
 
@@ -70,7 +64,7 @@ export function ProjectSyncPanel({
               {project.subProducts.map((sub) => (
                 <span
                   key={sub.id}
-                  className="inline-flex items-center gap-1.5 rounded-pill border border-white/18 bg-[#19232D] px-3 py-1 font-mono text-xs font-semibold text-[#F7F7F2]"
+                  className="inline-flex items-center gap-1.5 rounded-pill border border-border-hairline bg-white px-3 py-1 font-mono text-xs font-semibold text-text-primary"
                 >
                   <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-accent" />
                   {sub.name}
@@ -99,7 +93,7 @@ export function ProjectSyncPanel({
                 onClick={onPrev}
                 disabled={isFirst}
                 aria-label="Previous product"
-                className="inline-flex h-11 w-11 items-center justify-center rounded-pill border border-white/22 bg-[#19232D] text-[#F7F7F2] transition-colors hover:border-white/40 hover:bg-[#23303E] disabled:pointer-events-none disabled:opacity-35"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-pill border border-border-strong bg-white text-text-primary transition-colors hover:bg-bg-secondary disabled:pointer-events-none disabled:opacity-35"
               >
                 <Icon name="arrow-left" size={17} />
               </button>
@@ -109,7 +103,7 @@ export function ProjectSyncPanel({
                 onClick={onNext}
                 disabled={isLast}
                 aria-label="Next product"
-                className="inline-flex h-11 w-11 items-center justify-center rounded-pill border border-white/22 bg-[#19232D] text-[#F7F7F2] transition-colors hover:border-white/40 hover:bg-[#23303E] disabled:pointer-events-none disabled:opacity-35"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-pill border border-border-strong bg-white text-text-primary transition-colors hover:bg-bg-secondary disabled:pointer-events-none disabled:opacity-35"
               >
                 <Icon name="arrow-right" size={17} />
               </button>
@@ -136,7 +130,7 @@ export function ProjectSyncPanel({
                     'h-2 rounded-pill transition-[width,background-color] duration-250 ease-out focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent',
                     isActive
                       ? 'w-7 bg-accent'
-                      : 'w-2 bg-white/30 hover:bg-white/60',
+                      : 'w-2 bg-border-muted/55 hover:bg-text-muted',
                   )}
                 />
               );

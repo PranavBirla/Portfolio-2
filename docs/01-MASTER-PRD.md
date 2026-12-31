@@ -128,7 +128,7 @@ Orange must not become the dominant background color.
 
 Primary fonts:
 
-- Manrope: Headings and display typography.
+- Gued: Headings and display typography.
 - DM Sans: Body text and interface elements.
 
 A centralized typography configuration must allow future font replacement without requiring changes across individual components.

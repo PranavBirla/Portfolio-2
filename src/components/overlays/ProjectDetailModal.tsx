@@ -225,7 +225,10 @@ export function ProjectDetailModal() {
         </div>
 
         {/* Scrollable editorial body */}
-        <div className="flex-1 overflow-y-auto overscroll-contain px-5 py-6 sm:px-7 sm:py-8">
+        <div
+          data-lenis-prevent
+          className="flex-1 overflow-y-auto overscroll-contain px-5 py-6 sm:px-7 sm:py-8"
+        >
           <div className="flex flex-col gap-8">
             {/* Title + Overview + Links */}
             <div className="flex flex-col gap-5 border-b border-border-hairline pb-7">
@@ -235,7 +238,7 @@ export function ProjectDetailModal() {
                 </p>
                 <h2
                   id="project-modal-title"
-                  className="font-display-tight text-[clamp(2rem,4.5vw,3.25rem)] font-extrabold text-text-primary"
+                  className="font-display-tight text-[clamp(2rem,4.5vw,3.25rem)] font-bold text-text-primary"
                 >
                   {renderedProject.name}
                 </h2>

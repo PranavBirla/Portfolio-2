@@ -18,7 +18,7 @@ const variantLabel: Record<PlaceholderVariant, string> = {
   video: 'Demo Video Slot',
   brand: 'Brand Mark Slot',
   media: 'Media Slot',
-  navy: 'Organization Media Slot',
+  royal: 'Organization Media Slot',
 };
 
 /**
@@ -32,7 +32,7 @@ export function PlaceholderMedia({
   variant = 'project',
   className,
 }: PlaceholderMediaProps) {
-  const isDark = variant === 'navy';
+  const isDark = variant === 'royal';
 
   return (
     <div
@@ -42,7 +42,7 @@ export function PlaceholderMedia({
       className={cn(
         'relative flex w-full flex-col justify-between overflow-hidden rounded-md border p-4 sm:p-5 select-none',
         isDark
-          ? 'placeholder-grid-dark bg-navy-surface border-white/15 text-white'
+          ? 'placeholder-grid-dark bg-royal-surface border-white/25 text-white'
           : 'placeholder-grid bg-bg-secondary border-border-hairline text-text-primary',
         className,
       )}
@@ -97,7 +97,7 @@ export function PlaceholderMedia({
       <div className="flex items-end justify-between gap-3">
         <span
           className={cn(
-            'font-display text-sm font-semibold leading-snug tracking-[-0.015em] sm:text-base',
+            'font-body text-sm font-semibold leading-snug tracking-[-0.015em] sm:text-base',
             isDark ? 'text-white' : 'text-text-primary',
           )}
         >

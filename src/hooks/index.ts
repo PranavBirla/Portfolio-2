@@ -4,3 +4,4 @@ export { useFocusTrap } from './useFocusTrap';
 export type { UseFocusTrapOptions } from './useFocusTrap';
 export { useActiveSection } from './useActiveSection';
 export type { ActiveSectionState, NavTone } from './useActiveSection';
+export { useLenis } from './useLenis';

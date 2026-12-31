@@ -2,23 +2,23 @@ import { useCallback, useRef, useState } from 'react';
 import { useOverlay } from '@/context/OverlayContext';
 import { projectsData } from '@/data/projects';
 import { useMediaQuery, usePrefersReducedMotion } from '@/hooks';
+import { ProductGalleryPerspective } from './ProductGalleryPerspective';
 import { ProjectCarouselMobile } from './ProjectCarouselMobile';
-import { ProjectCylinder3D } from './ProjectCylinder3D';
 import { ProjectsFlipHeading } from './ProjectsFlipHeading';
 import { ProjectSyncPanel } from './ProjectSyncPanel';
-import { useCylinderController } from './useCylinderController';
+import { useGalleryController } from './useGalleryController';
 
 /**
  * Section 02 — Projects to Products.
- *
- * Desktop & wide tablet (>= 900px): Short-pinned horizontal CSS 3D cylinder (rotateY).
- * Mobile & narrow portrait tablet (< 900px): Native horizontal CSS scroll-snap carousel.
+ * Warm editorial (#F7F7F2) open perspective-based horizontal product exhibition.
+ * - Desktop & wide tablet (>= 900px): Open perspective gallery with ScrollTrigger + Lenis sync.
+ * - Mobile & narrow tablet (< 900px): Native horizontal CSS scroll-snap carousel.
  */
 export function ProjectsSection() {
   const pinContainerRef = useRef<HTMLDivElement>(null);
-  const drumRef = useRef<HTMLDivElement>(null);
+  const cardRefs = useRef<Array<HTMLDivElement | null>>([]);
 
-  const isCylinderViewport = useMediaQuery('(min-width: 900px)');
+  const isGalleryViewport = useMediaQuery('(min-width: 900px)');
   const reducedMotion = usePrefersReducedMotion();
   const { isAnyOverlayOpen, openProjectModal } = useOverlay();
 
@@ -34,43 +34,43 @@ export function ProjectsSection() {
     [openProjectModal],
   );
 
-  const cylinder = useCylinderController({
+  const gallery = useGalleryController({
     count: projectsData.length,
-    enabled: isCylinderViewport,
+    enabled: isGalleryViewport,
     isLocked: isAnyOverlayOpen,
     reducedMotion,
     pinContainerRef,
-    drumRef,
+    cardRefs,
     onOpenActiveProject: handleOpenByIndex,
   });
 
-  const activeIndex = isCylinderViewport ? cylinder.activeIndex : mobileIndex;
+  const activeIndex = isGalleryViewport ? gallery.activeIndex : mobileIndex;
 
   const handlePrev = useCallback(() => {
-    if (isCylinderViewport) {
-      cylinder.goPrev();
+    if (isGalleryViewport) {
+      gallery.goPrev();
       return;
     }
     setMobileIndex((prev) => Math.max(0, prev - 1));
-  }, [cylinder, isCylinderViewport]);
+  }, [gallery, isGalleryViewport]);
 
   const handleNext = useCallback(() => {
-    if (isCylinderViewport) {
-      cylinder.goNext();
+    if (isGalleryViewport) {
+      gallery.goNext();
       return;
     }
     setMobileIndex((prev) => Math.min(projectsData.length - 1, prev + 1));
-  }, [cylinder, isCylinderViewport]);
+  }, [gallery, isGalleryViewport]);
 
   const handleSelectIndex = useCallback(
     (index: number) => {
-      if (isCylinderViewport) {
-        cylinder.goToIndex(index);
+      if (isGalleryViewport) {
+        gallery.goToIndex(index);
         return;
       }
       setMobileIndex(index);
     },
-    [cylinder, isCylinderViewport],
+    [gallery, isGalleryViewport],
   );
 
   const handleKeyDown = (event: React.KeyboardEvent<HTMLElement>) => {
@@ -89,45 +89,41 @@ export function ProjectsSection() {
   return (
     <section
       id="work"
-      data-nav-theme="dark"
       aria-labelledby="work-heading"
       onKeyDown={handleKeyDown}
-      className="relative scroll-mt-24 border-y border-white/10 bg-[#111820] text-[#F7F7F2]"
+      className="relative isolate scroll-mt-24 overflow-hidden border-b border-border-hairline bg-bg-primary text-text-primary"
     >
+      <div aria-hidden="true" className="products-abstract-art absolute inset-0">
+        <span className="products-art-base" />
+        <span className="products-art-surface products-art-surface--one" />
+        <span className="products-art-surface products-art-surface--two" />
+        <span className="products-art-surface products-art-surface--three" />
+        <span className="products-art-surface products-art-surface--four" />
+        <span className="products-art-highlight" />
+      </div>
       <div
         ref={pinContainerRef}
-        className="relative flex min-h-[100svh] flex-col justify-center gap-4 overflow-x-clip py-16 md:pt-20 md:pb-6 lg:gap-5"
-        style={{
-          background:
-            'radial-gradient(ellipse 72% 54% at 50% 42%, #19232D 0%, #111820 72%)',
-        }}
+        className="relative z-10 flex min-h-[100svh] flex-col justify-center gap-4 overflow-x-clip py-16 md:pt-20 md:pb-6 lg:gap-5"
       >
-        {/* Subtle horizontal studio hairline lighting above the stage */}
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/15 to-transparent"
-        />
-
         <div className="editorial-container flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <ProjectsFlipHeading />
 
-          <p className="max-w-xs font-body text-xs leading-relaxed text-[#F7F7F2]/70 sm:text-right">
-            {isCylinderViewport
-              ? 'Scroll, drag, or use arrows to explore. Click a side face to focus, or the front face to inspect.'
-              : 'Swipe through six products and tap the active card for details.'}
+          <p className="max-w-xs font-body text-xs leading-relaxed text-text-muted sm:text-right">
+            {isGalleryViewport
+              ? 'Scroll, drag, or use arrows to browse. Click an adjacent product to center it, or the active one to inspect.'
+              : 'Swipe through seven products and tap the active card for details.'}
           </p>
         </div>
 
-        {/* Desktop / Wide Tablet CSS 3D Cylinder vs Mobile Native Scroll-Snap Carousel */}
-        {isCylinderViewport ? (
-          <ProjectCylinder3D
+        {isGalleryViewport ? (
+          <ProductGalleryPerspective
             projects={projectsData}
-            activeIndex={cylinder.activeIndex}
-            isDragging={cylinder.isDragging}
-            geometry={cylinder.geometry}
-            drumRef={drumRef}
-            onFaceClick={cylinder.handleFaceClick}
-            pointerHandlers={cylinder.pointerHandlers}
+            activeIndex={gallery.activeIndex}
+            isDragging={gallery.isDragging}
+            geometry={gallery.geometry}
+            cardRefs={cardRefs}
+            onCardClick={gallery.handleCardClick}
+            pointerHandlers={gallery.pointerHandlers}
           />
         ) : (
           <ProjectCarouselMobile

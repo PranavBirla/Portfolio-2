@@ -1,22 +1,37 @@
-import { FloatingNav, Footer, ScrollProgressBar, SkipLink } from '@/components/layout';
+import { lazy, Suspense } from 'react';
+import {
+  CustomCursor,
+  FloatingNav,
+  Footer,
+  ScrollProgressBar,
+  SkipLink,
+} from '@/components/layout';
 import { ProjectDetailModal } from '@/components/overlays';
 import { BeyondSection } from '@/components/sections/Beyond';
+import { ContactSection } from '@/components/sections/Contact';
 import { ExperienceSection } from '@/components/sections/Experience';
 import { HeroSection } from '@/components/sections/Hero';
 import { ProjectsSection } from '@/components/sections/Projects';
 import { SkillsSection } from '@/components/sections/Skills';
-import { Badge, SectionHeader } from '@/components/ui';
-import { OverlayProvider } from '@/context/OverlayContext';
-import { useActiveSection } from '@/hooks';
+import { OverlayProvider, useOverlay } from '@/context/OverlayContext';
+import { useActiveSection, useLenis } from '@/hooks';
+
+// Lazy-load interactive piano modal & Web Audio synth only when opened
+const LazyPianoModal = lazy(() => import('@/components/overlays/PianoModal'));
 
 function PortfolioShell() {
   const { activeSection, navTone } = useActiveSection();
+  const { isPianoOpen, isAnyOverlayOpen, closePiano } = useOverlay();
+
+  // Single global Lenis smooth-scroll controller synchronized with GSAP ScrollTrigger
+  useLenis(isAnyOverlayOpen);
 
   return (
     <>
       <SkipLink />
       <ScrollProgressBar />
       <FloatingNav activeSection={activeSection} tone={navTone} />
+      <CustomCursor />
 
       <main id="main-content" tabIndex={-1} className="focus:outline-none">
         <HeroSection />
@@ -24,30 +39,17 @@ function PortfolioShell() {
         <ExperienceSection />
         <SkillsSection />
         <BeyondSection />
-
-        <section
-          id="contact"
-          aria-labelledby="contact-heading"
-          className="scroll-mt-24 bg-bg-secondary"
-        >
-          <div className="editorial-container flex min-h-[70svh] flex-col justify-center gap-6 py-20 sm:py-28">
-            <Badge tone="neutral" className="w-fit">
-              Section Placeholder &middot; #contact
-            </Badge>
-
-            <SectionHeader
-              index="06"
-              headingAs="h2"
-              eyebrow="Get in Touch"
-              title={<span id="contact-heading">Contact</span>}
-              description="Temporary semantic placeholder for Phase 6 — Formspree contact form, social links & resume CTA."
-            />
-          </div>
-        </section>
+        <ContactSection />
       </main>
 
       <Footer />
       <ProjectDetailModal />
+
+      {isPianoOpen ? (
+        <Suspense fallback={null}>
+          <LazyPianoModal isOpen={isPianoOpen} onClose={closePiano} />
+        </Suspense>
+      ) : null}
     </>
   );
 }

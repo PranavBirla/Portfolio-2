@@ -15,7 +15,7 @@ export type PlaceholderVariant =
   | 'video'
   | 'brand'
   | 'media'
-  | 'navy';
+  | 'royal';
 
 export interface ResponsiveImageAsset {
   avifSrcSet?: string;
@@ -25,6 +25,7 @@ export interface ResponsiveImageAsset {
   width: number;
   height: number;
   objectPosition?: string;
+  objectFit?: 'cover' | 'contain';
 }
 
 export interface ProjectImageMedia {
@@ -101,12 +102,11 @@ export interface ExperienceEntry {
 export interface TheLastCommitInfo {
   name: string;
   role: string;
-  mission: string;
-  background: readonly string[];
-  structure: readonly string[];
+  statement: string;
   logo: ResponsiveImageAsset | null;
   productSlugs: readonly string[];
-  agentInitiativeNote: string;
+  /** Official organization URL when confirmed; null links to #work products showcase. */
+  exploreUrl: string | null;
 }
 
 export interface SkillDiscipline {
@@ -224,7 +224,7 @@ export interface ThemeConfig {
     textPrimary: string;
     textMuted: string;
     borderMuted: string;
-    navy: string;
+    royal: string;
     accent: string;
     accentInk: string;
     white: string;

@@ -1,7 +1,7 @@
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from 'react';
 import { cn } from '@/lib/cn';
 
-export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'navy';
+export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'royal';
 export type ButtonSize = 'sm' | 'md' | 'lg';
 
 interface SharedButtonProps {
@@ -31,8 +31,8 @@ const variantStyles: Record<ButtonVariant, string> = {
     'bg-transparent text-text-primary border border-border-strong hover:bg-bg-secondary active:bg-surface-subtle',
   ghost:
     'bg-transparent text-text-primary border border-transparent hover:bg-bg-secondary',
-  navy:
-    'bg-navy text-white border border-transparent hover:brightness-110',
+  royal:
+    'bg-royal text-white border border-transparent hover:bg-royal-surface active:brightness-95',
 };
 
 const sizeStyles: Record<ButtonSize, string> = {

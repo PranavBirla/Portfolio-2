@@ -7,6 +7,60 @@ import type { ProjectItem } from '@/types/portfolio';
  */
 export const projectsData: readonly ProjectItem[] = [
   {
+    id: 'keinote',
+    index: '02',
+    slug: 'keinote',
+    name: 'Keinote',
+    category: 'Creative Development / Web Application',
+    status: 'live',
+    statusLabel: 'Live',
+    shortDescription:
+      'A browser-based virtual piano for playing expressive music through touch, mouse and physical keyboard.',
+    fullDescription:
+      'A beautiful, browser-based virtual piano designed to make playing music accessible through an elegant, responsive and immersive experience.',
+    problem: null,
+    solution: null,
+    highlights: [
+      'Interactive virtual piano',
+      'Mouse, touch and physical keyboard support',
+      'Multiple instrument sounds',
+      'Polyphonic audio playback',
+      'Built with the Web Audio API',
+    ],
+    technologies: ['Web Audio API', 'React', 'TypeScript'],
+    thumbnail: {
+      fallbackSrc: '/images/projects/keinote.png',
+      alt: 'Keinote virtual piano interface',
+      width: 1901,
+      height: 1063,
+      objectFit: 'contain',
+    },
+    media: [
+      {
+        kind: 'image',
+        id: 'keinote-cover',
+        asset: {
+          fallbackSrc: '/images/projects/keinote.png',
+          alt: 'Keinote virtual piano interface',
+          width: 1901,
+          height: 1063,
+          objectFit: 'contain',
+        },
+        placeholderLabel: 'Keinote — Virtual Piano',
+        placeholderRatio: '1901 / 1063',
+      },
+    ],
+    links: {
+      live: null,
+      demo: null,
+      githubBackend: null,
+      githubFrontend: null,
+      chromeStore: null,
+      external: null,
+    },
+    featuredInTLC: true,
+  },
+  {
     id: 'tlc-vault',
     index: '01',
     slug: 'tlc-vault',
@@ -22,14 +76,26 @@ export const projectsData: readonly ProjectItem[] = [
     solution: null,
     highlights: [],
     technologies: [],
-    thumbnail: null,
+    thumbnail: {
+      fallbackSrc: '/images/projects/tlc-vault.png',
+      alt: 'TLC Vault interface',
+      width: 1917,
+      height: 907,
+      objectFit: 'contain',
+    },
     media: [
       {
         kind: 'image',
         id: 'tlc-vault-cover',
-        asset: null,
+        asset: {
+          fallbackSrc: '/images/projects/tlc-vault.png',
+          alt: 'TLC Vault interface',
+          width: 1917,
+          height: 907,
+          objectFit: 'contain',
+        },
         placeholderLabel: 'TLC Vault — Interface Preview',
-        placeholderRatio: '16 / 10',
+        placeholderRatio: '1917 / 907',
       },
     ],
     links: {
@@ -44,7 +110,7 @@ export const projectsData: readonly ProjectItem[] = [
   },
   {
     id: 'gridsift',
-    index: '02',
+    index: '03',
     slug: 'gridsift',
     name: 'GridSift',
     category: 'Chrome Extension',
@@ -58,14 +124,26 @@ export const projectsData: readonly ProjectItem[] = [
     solution: null,
     highlights: [],
     technologies: [],
-    thumbnail: null,
+    thumbnail: {
+      fallbackSrc: '/images/projects/gridsift.png',
+      alt: 'GridSift Chrome extension interface',
+      width: 455,
+      height: 665,
+      objectFit: 'contain',
+    },
     media: [
       {
         kind: 'image',
         id: 'gridsift-cover',
-        asset: null,
+        asset: {
+          fallbackSrc: '/images/projects/gridsift.png',
+          alt: 'GridSift Chrome extension interface',
+          width: 455,
+          height: 665,
+          objectFit: 'contain',
+        },
         placeholderLabel: 'GridSift — Extension Preview',
-        placeholderRatio: '16 / 10',
+        placeholderRatio: '455 / 665',
       },
     ],
     links: {
@@ -81,7 +159,7 @@ export const projectsData: readonly ProjectItem[] = [
   },
   {
     id: 'resee',
-    index: '03',
+    index: '04',
     slug: 'resee',
     name: 'ReSee',
     category: 'Browser Experience',
@@ -95,14 +173,26 @@ export const projectsData: readonly ProjectItem[] = [
     solution: null,
     highlights: [],
     technologies: [],
-    thumbnail: null,
+    thumbnail: {
+      fallbackSrc: '/images/projects/resee.png',
+      alt: 'ReSee browser experience preview',
+      width: 1917,
+      height: 911,
+      objectFit: 'contain',
+    },
     media: [
       {
         kind: 'image',
         id: 'resee-cover',
-        asset: null,
+        asset: {
+          fallbackSrc: '/images/projects/resee.png',
+          alt: 'ReSee browser experience preview',
+          width: 1917,
+          height: 911,
+          objectFit: 'contain',
+        },
         placeholderLabel: 'ReSee — Development Preview',
-        placeholderRatio: '16 / 10',
+        placeholderRatio: '1917 / 911',
       },
     ],
     links: {
@@ -117,7 +207,7 @@ export const projectsData: readonly ProjectItem[] = [
   },
   {
     id: 'apoint',
-    index: '04',
+    index: '05',
     slug: 'apoint',
     name: 'Apoint',
     category: 'Web Product',
@@ -131,14 +221,26 @@ export const projectsData: readonly ProjectItem[] = [
     solution: null,
     highlights: [],
     technologies: [],
-    thumbnail: null,
+    thumbnail: {
+      fallbackSrc: '/images/projects/apoint.png',
+      alt: 'Apoint appointment product interface',
+      width: 1917,
+      height: 1075,
+      objectFit: 'contain',
+    },
     media: [
       {
         kind: 'image',
         id: 'apoint-cover',
-        asset: null,
+        asset: {
+          fallbackSrc: '/images/projects/apoint.png',
+          alt: 'Apoint appointment product interface',
+          width: 1917,
+          height: 1075,
+          objectFit: 'contain',
+        },
         placeholderLabel: 'Apoint — Product Preview',
-        placeholderRatio: '16 / 10',
+        placeholderRatio: '1917 / 1075',
       },
     ],
     links: {
@@ -153,7 +255,7 @@ export const projectsData: readonly ProjectItem[] = [
   },
   {
     id: 'ai-agents',
-    index: '05',
+    index: '06',
     slug: 'ai-agents',
     name: 'AI Agents',
     category: 'Autonomous Agents',
@@ -167,16 +269,27 @@ export const projectsData: readonly ProjectItem[] = [
     solution: null,
     highlights: [],
     technologies: [],
-    thumbnail: null,
+    thumbnail: {
+      fallbackSrc: '/images/projects/ai-agents.png',
+      alt: 'AI Agents AEGIS and THEO demonstration',
+      width: 846,
+      height: 490,
+      objectFit: 'contain',
+    },
     media: [
       {
-        kind: 'video',
-        id: 'ai-agents-demo',
-        caption: 'Demonstration recording — AEGIS & THEO',
-        src: null,
-        poster: null,
+        kind: 'image',
+        id: 'ai-agents-cover',
+        caption: 'AEGIS & THEO autonomous agent demonstration',
+        asset: {
+          fallbackSrc: '/images/projects/ai-agents.png',
+          alt: 'AI Agents AEGIS and THEO demonstration',
+          width: 846,
+          height: 490,
+          objectFit: 'contain',
+        },
         placeholderLabel: 'AI Agents — AEGIS & THEO Demo',
-        placeholderRatio: '16 / 9',
+        placeholderRatio: '846 / 490',
       },
     ],
     subProducts: [
@@ -205,7 +318,7 @@ export const projectsData: readonly ProjectItem[] = [
   },
   {
     id: 'tlc-bot',
-    index: '06',
+    index: '07',
     slug: 'tlc-bot',
     name: 'TLC Bot',
     category: 'Community Infrastructure',
@@ -219,14 +332,28 @@ export const projectsData: readonly ProjectItem[] = [
     solution: null,
     highlights: [],
     technologies: [],
-    thumbnail: null,
+    thumbnail: {
+      fallbackSrc: '/images/projects/tlc-bot.png',
+      alt: 'TLC Bot community interface',
+      width: 1192,
+      height: 901,
+      objectFit: 'cover',
+      objectPosition: '50% 100%',
+    },
     media: [
       {
         kind: 'image',
         id: 'tlc-bot-cover',
-        asset: null,
+        asset: {
+          fallbackSrc: '/images/projects/tlc-bot.png',
+          alt: 'TLC Bot community interface',
+          width: 1192,
+          height: 901,
+          objectFit: 'cover',
+          objectPosition: '50% 100%',
+        },
         placeholderLabel: 'TLC Bot — Community Preview',
-        placeholderRatio: '16 / 10',
+        placeholderRatio: '1192 / 901',
       },
     ],
     links: {

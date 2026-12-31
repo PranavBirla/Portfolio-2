@@ -7,16 +7,16 @@ export const contactConfig: ContactConfig = {
   formspreeEndpoint: envEndpoint && envEndpoint.length > 0 ? envEndpoint : null,
   fields: {
     name: {
-      label: 'Name',
+      label: 'Your Name',
       placeholder: 'Your name',
     },
     email: {
-      label: 'Email',
+      label: 'Your Email',
       placeholder: 'you@example.com',
     },
     message: {
-      label: 'Message',
-      placeholder: 'Tell me about your product, idea, or opportunity.',
+      label: 'Tell me about your project',
+      placeholder: 'A few details about what you are building...',
     },
   },
   messages: {

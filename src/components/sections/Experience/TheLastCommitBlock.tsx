@@ -1,6 +1,10 @@
+import { useRef } from 'react';
 import { Icon } from '@/components/ui';
 import { useOverlay } from '@/context/OverlayContext';
 import { getProjectBySlug } from '@/data/projects';
+import { usePrefersReducedMotion } from '@/hooks';
+import { smoothScrollToSection } from '@/lib/smoothScroll';
+import { EASE, gsap, MOTION_QUERIES, useGSAP } from '@/lib/gsap';
 import type { ProjectItem, TheLastCommitInfo } from '@/types/portfolio';
 
 export interface TheLastCommitBlockProps {
@@ -8,165 +12,191 @@ export interface TheLastCommitBlockProps {
 }
 
 /**
- * Full-bleed dark Navy (#17365D) chapter presenting The Last Commit as an
- * independent organization founded by Pranav — not a conventional job card.
- * Product links connect directly to the existing ProjectDetailModal.
+ * Premium, dark dimensional brand showcase for The Last Commit.
  */
 export function TheLastCommitBlock({ data }: TheLastCommitBlockProps) {
   const { openProjectModal } = useOverlay();
+  const reducedMotion = usePrefersReducedMotion();
+  const blockRef = useRef<HTMLDivElement>(null);
 
   const linkedProducts: ProjectItem[] = data.productSlugs
     .map((slug) => getProjectBySlug(slug))
     .filter((project): project is ProjectItem => project !== undefined);
 
+  const handleExploreClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
+    if (data.exploreUrl) {
+      return;
+    }
+    event.preventDefault();
+    smoothScrollToSection('work', reducedMotion);
+  };
+
+  useGSAP(
+    () => {
+      const block = blockRef.current;
+      if (!block) {
+        return;
+      }
+
+      const mm = gsap.matchMedia();
+      mm.add(
+        {
+          canParallax: `${MOTION_QUERIES.finePointer} and (prefers-reduced-motion: no-preference)`,
+        },
+        (context) => {
+          if (!context.conditions?.canParallax) {
+            return;
+          }
+
+          const stage = block.querySelector<HTMLElement>('[data-tlc-stage]');
+          const ring = block.querySelector<HTMLElement>('[data-tlc-ring]');
+          if (!stage || !ring) {
+            return;
+          }
+
+          const quickStageX = gsap.quickTo(stage, 'x', { duration: 0.72, ease: EASE.editorial });
+          const quickStageY = gsap.quickTo(stage, 'y', { duration: 0.72, ease: EASE.editorial });
+          const quickRingX = gsap.quickTo(ring, 'x', { duration: 0.95, ease: EASE.editorial });
+          const quickRingY = gsap.quickTo(ring, 'y', { duration: 0.95, ease: EASE.editorial });
+
+          const handlePointerMove = (event: PointerEvent) => {
+            const rect = block.getBoundingClientRect();
+            if (rect.width === 0 || rect.height === 0) {
+              return;
+            }
+            const normalizedX = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
+            const normalizedY = ((event.clientY - rect.top) / rect.height - 0.5) * 2;
+            quickStageX(normalizedX * 8);
+            quickStageY(normalizedY * 5);
+            quickRingX(normalizedX * -12);
+            quickRingY(normalizedY * -8);
+          };
+
+          const reset = () => {
+            quickStageX(0);
+            quickStageY(0);
+            quickRingX(0);
+            quickRingY(0);
+          };
+
+          block.addEventListener('pointermove', handlePointerMove, { passive: true });
+          block.addEventListener('pointerleave', reset);
+          return () => {
+            block.removeEventListener('pointermove', handlePointerMove);
+            block.removeEventListener('pointerleave', reset);
+            reset();
+          };
+        },
+      );
+    },
+    { scope: blockRef },
+  );
+
   return (
     <div
+      ref={blockRef}
       data-nav-theme="dark"
-      className="relative w-full overflow-x-clip border-y border-white/10 bg-navy text-white"
+      className="relative isolate w-full overflow-hidden border-y border-white/10 bg-[#090909] text-[#F5F5F0]"
     >
-      {/* Subtle architectural hairline highlight */}
-      <span
+      <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/25 to-transparent"
+        className="absolute inset-0 bg-[radial-gradient(ellipse_at_78%_44%,rgba(255,255,255,0.055),transparent_28%),linear-gradient(135deg,#090909_0%,#101010_54%,#090909_100%)]"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute -right-[12%] top-[8%] h-[74%] w-[58%] rounded-[50%] border border-white/[0.055] bg-[#0d0d0d]/70 shadow-[-40px_30px_80px_rgba(0,0,0,0.52)] [transform:rotate(-12deg)_perspective(900px)_rotateY(-8deg)]"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute bottom-[-20%] left-[-16%] h-[48%] w-[52%] rounded-[50%] border border-white/[0.045] bg-[#141414]/55 [transform:rotate(14deg)]"
       />
 
-      <div className="editorial-container flex flex-col gap-12 py-20 sm:gap-16 sm:py-28">
-        {/* Chapter Header */}
-        <div data-tlc-reveal className="flex flex-col gap-5">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="tabular-nums font-mono text-xs font-semibold tracking-[0.1em] text-accent">
-              03.B
-            </span>
-            <span aria-hidden="true" className="h-px w-8 bg-white/30" />
-            <span className="font-body text-[var(--text-xs)] font-semibold uppercase tracking-[0.14em] text-white/80">
-              Founded Organization
-            </span>
-          </div>
-
-          <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-            <h3 className="font-display-tight text-[clamp(2.5rem,7vw,5.75rem)] font-extrabold uppercase tracking-[-0.04em] text-white">
-              {data.name}
-              <span aria-hidden="true" className="text-accent">
-                .
-              </span>
-            </h3>
-
-            <div className="flex items-center gap-3 lg:pb-3">
-              <span aria-hidden="true" className="h-2 w-2 rounded-full bg-accent shrink-0" />
-              <span className="font-display text-sm font-bold uppercase tracking-[0.12em] text-white sm:text-base">
-                {data.role}
-              </span>
-            </div>
-          </div>
-        </div>
-
-        {/* Asymmetric Editorial Mission & Structure */}
+      <div className="editorial-container relative z-10 flex flex-col gap-12 py-20 sm:gap-14 sm:py-28">
         <div
           data-tlc-reveal
-          className="grid gap-10 border-t border-white/15 pt-10 lg:grid-cols-12 lg:gap-12"
+          className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(280px,420px)] lg:gap-16"
         >
-          {/* Mission & Philosophy */}
-          <div className="flex flex-col gap-6 lg:col-span-7">
-            <p className="font-display text-[clamp(1.35rem,2.6vw,2.15rem)] font-semibold leading-[1.28] tracking-[-0.02em] text-white">
-              &ldquo;{data.mission}&rdquo;
-            </p>
-
-            <div className="flex max-w-2xl flex-col gap-4">
-              {data.background.map((paragraph) => (
-                <p
-                  key={paragraph}
-                  className="font-body text-sm leading-relaxed text-white/80 sm:text-[0.985rem]"
-                >
-                  {paragraph}
-                </p>
-              ))}
-            </div>
-          </div>
-
-          {/* Organization Facts Ledger */}
-          <div className="flex flex-col gap-0 border-t border-white/15 lg:col-span-5 lg:border-t-0 lg:border-l lg:pl-10">
-            <div className="flex flex-col gap-1 border-b border-white/15 py-4 first:pt-0">
-              <span className="font-mono text-[0.7rem] font-semibold uppercase tracking-[0.12em] text-white/65">
-                Leadership
-              </span>
-              <span className="font-display text-base font-bold text-white">
+          <div className="flex flex-col gap-5">
+            <div className="flex items-center gap-2.5">
+              <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full bg-[#F36631]" />
+              <span className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#A3A3A3]">
                 {data.role}
               </span>
             </div>
 
-            <div className="flex flex-col gap-1 border-b border-white/15 py-4">
-              <span className="font-mono text-[0.7rem] font-semibold uppercase tracking-[0.12em] text-white/65">
-                Core Team
-              </span>
-              <span className="font-display text-base font-bold text-white">
-                Fewer than 10 active members
-              </span>
-            </div>
+            <h3 className="max-w-[760px] font-display-tight text-[clamp(2.8rem,7vw,6.25rem)] font-bold uppercase leading-[0.9] tracking-[-0.035em] text-[#F5F5F0]">
+              {data.name}
+              <span aria-hidden="true" className="text-[#F36631]">.</span>
+            </h3>
 
-            <div className="flex flex-col gap-2 py-4">
-              <span className="font-mono text-[0.7rem] font-semibold uppercase tracking-[0.12em] text-white/65">
-                Organization Structure
-              </span>
-              <ul className="flex flex-wrap gap-x-4 gap-y-2 font-body text-sm text-white/85" role="list">
-                {data.structure.map((item) => (
-                  <li key={item} className="inline-flex items-center gap-2">
-                    <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-accent shrink-0" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
+            <p className="max-w-xl font-body text-[clamp(1.05rem,2vw,1.35rem)] leading-relaxed text-[#A3A3A3]">
+              {data.statement}
+            </p>
+
+            <a
+              href={data.exploreUrl ?? '#work'}
+              target={data.exploreUrl ? '_blank' : undefined}
+              rel={data.exploreUrl ? 'noopener noreferrer' : undefined}
+              onClick={handleExploreClick}
+              data-cursor="button"
+              className="mt-2 inline-flex min-h-12 w-fit shrink-0 items-center gap-2.5 rounded-md border border-white/10 bg-[#1D1D1D] px-5 py-3 font-body text-sm font-semibold text-[#F5F5F0] shadow-[0_14px_34px_rgba(0,0,0,0.28)] transition-[background-color,border-color,transform] duration-200 hover:border-white/20 hover:bg-[#242424] active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#F36631]"
+            >
+              <span>{data.exploreUrl ? 'Explore The Last Commit' : 'Explore TLC Products'}</span>
+              <Icon name="arrow-up-right" size={16} className="text-[#F36631]" />
+            </a>
+          </div>
+
+          <div
+            data-tlc-stage
+            className="relative mx-auto flex aspect-square w-full max-w-[390px] items-center justify-center will-change-transform"
+          >
+            <div
+              data-tlc-ring
+              className="absolute inset-[5%] rounded-full border border-white/10 bg-[#141414] shadow-[0_28px_70px_rgba(0,0,0,0.58),inset_0_1px_0_rgba(255,255,255,0.08)] will-change-transform"
+            />
+            <div className="absolute inset-[11%] overflow-hidden rounded-full border border-white/[0.14] bg-[#1D1D1D] shadow-[0_18px_44px_rgba(0,0,0,0.48),inset_0_1px_0_rgba(255,255,255,0.10)]">
+              {data.logo ? (
+                <img
+                  src={data.logo.fallbackSrc}
+                  alt={data.logo.alt}
+                  width={data.logo.width}
+                  height={data.logo.height}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-full w-full object-cover"
+                />
+              ) : null}
             </div>
           </div>
         </div>
 
-        {/* Connected Products Index (opens existing ProjectDetailModal) */}
-        <div data-tlc-reveal className="flex flex-col gap-6 border-t border-white/15 pt-10">
-          <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-            <div className="flex flex-col gap-1">
-              <span className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-white/70">
-                Built Under The Last Commit
-              </span>
-              <p className="font-body text-sm text-white/80">
-                Select any initiative below to open its full product details.
-              </p>
-            </div>
-            <p className="font-body text-xs text-white/70">{data.agentInitiativeNote}</p>
-          </div>
+        <div
+          data-tlc-reveal
+          className="flex flex-col gap-4 border-t border-white/10 pt-8 sm:flex-row sm:items-center sm:justify-between sm:gap-8"
+        >
+          <span className="shrink-0 font-mono text-[0.72rem] font-semibold uppercase tracking-[0.12em] text-[#A3A3A3]">
+            Products
+          </span>
 
-          <ul
-            className="grid grid-cols-1 border-t border-white/15 sm:grid-cols-2 lg:grid-cols-3"
-            role="list"
-          >
+          <ul className="flex flex-wrap items-center gap-2.5" role="list">
             {linkedProducts.map((product) => {
               const displayName =
                 product.slug === 'ai-agents' ? 'AEGIS & THEO' : product.name;
 
               return (
-                <li
-                  key={product.id}
-                  className="border-b border-white/15 sm:odd:border-r lg:odd:border-r-0 lg:[&:not(:nth-child(3n))]:border-r"
-                >
+                <li key={product.id}>
                   <button
                     type="button"
                     data-cursor="interactive"
                     onClick={() => openProjectModal(product.id)}
-                    className="group flex h-full w-full items-center justify-between gap-4 px-1 py-5 text-left transition-colors duration-200 hover:bg-white/[0.05] sm:px-5 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent"
+                    className="group inline-flex min-h-10 items-center gap-2 rounded-pill border border-white/[0.10] bg-[#141414] px-4 py-1.5 font-body text-sm font-medium text-[#F5F5F0] transition-[background-color,border-color,transform] duration-200 hover:border-[#F36631]/55 hover:bg-[#1D1D1D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F36631]"
                   >
-                    <div className="flex flex-col gap-1">
-                      <span className="font-mono text-[0.7rem] font-semibold tracking-[0.08em] text-white/65">
-                        {product.index} &middot; {product.statusLabel}
-                      </span>
-                      <span className="font-display text-lg font-bold tracking-[-0.02em] text-white transition-colors group-hover:text-white">
-                        {displayName}
-                      </span>
-                    </div>
-
-                    <span
-                      aria-hidden="true"
-                      className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-pill border border-white/20 text-white/80 transition-[border-color,background-color,color,transform] duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:border-accent group-hover:bg-accent group-hover:text-accent-ink"
-                    >
-                      <Icon name="arrow-up-right" size={16} />
-                    </span>
+                    <span>{displayName}</span>
+                    <Icon
+                      name="arrow-up-right"
+                      size={14}
+                      className="text-white/80 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white"
+                    />
                   </button>
                 </li>
               );

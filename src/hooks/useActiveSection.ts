@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { SectionId } from '@/types/portfolio';
 
-export type NavTone = 'light' | 'dark';
+export type NavTone = 'light' | 'dark' | 'royal';
 
 export interface ActiveSectionState {
   activeSection: SectionId;
@@ -19,7 +19,7 @@ const DEFAULT_SECTION_IDS: readonly SectionId[] = [
 
 /**
  * Tracks the currently active section and automatically detects when the
- * floating navigation overlaps a dark surface (`data-nav-theme="dark"`).
+ * floating navigation overlaps a dark (`#work`) or royal blue (`TLC`) surface.
  */
 export function useActiveSection(
   sectionIds: readonly SectionId[] = DEFAULT_SECTION_IDS,
@@ -62,22 +62,24 @@ export function useActiveSection(
         }
       }
 
-      // 2. Determine floating nav contrast tone over any [data-nav-theme="dark"] band
-      const darkRegions = document.querySelectorAll<HTMLElement>('[data-nav-theme="dark"]');
-      let overDark = false;
-      for (const region of darkRegions) {
+      // 2. Determine floating nav contrast tone over [data-nav-theme] regions
+      const themedRegions = document.querySelectorAll<HTMLElement>('[data-nav-theme]');
+      let nextTone: NavTone = 'light';
+      for (const region of themedRegions) {
         const rect = region.getBoundingClientRect();
         if (rect.top <= navProbeY && rect.bottom >= navProbeY) {
-          overDark = true;
+          const theme = region.dataset.navTheme;
+          if (theme === 'royal') {
+            nextTone = 'royal';
+          } else if (theme === 'dark') {
+            nextTone = 'dark';
+          }
           break;
         }
       }
 
       setActiveSection((prev) => (prev === nextSection ? prev : nextSection));
-      setNavTone((prev) => {
-        const nextTone: NavTone = overDark ? 'dark' : 'light';
-        return prev === nextTone ? prev : nextTone;
-      });
+      setNavTone((prev) => (prev === nextTone ? prev : nextTone));
     };
 
     const scheduleEvaluate = () => {

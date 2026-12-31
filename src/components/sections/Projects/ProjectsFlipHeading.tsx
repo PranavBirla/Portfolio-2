@@ -107,19 +107,17 @@ export function ProjectsFlipHeading() {
   return (
     <div ref={containerRef} className="flex flex-col gap-3">
       <div className="flex items-center gap-3">
-        <span className="tabular-nums font-mono text-xs font-semibold tracking-[0.08em] text-accent">
+        <span className="tabular-nums font-mono text-xs font-semibold tracking-[0.08em] text-text-muted">
           02
         </span>
-        <span aria-hidden="true" className="h-px w-8 bg-white/25" />
-        <span className="font-body text-[var(--text-xs)] font-semibold uppercase tracking-[0.14em] text-[#F7F7F2]/75">
-          Selected Work
-        </span>
+        <span aria-hidden="true" className="h-px w-8 bg-border-strong" />
+        <span className="text-eyebrow">Selected Work</span>
       </div>
 
       <h2
         id="work-heading"
         aria-label="Projects to Products"
-        className="font-display-tight flex items-baseline text-[clamp(2.35rem,6.4vw,5.25rem)] font-extrabold uppercase tracking-[-0.04em] text-[#F7F7F2]"
+        className="font-display-tight flex items-baseline text-[clamp(2.35rem,6.4vw,5.25rem)] font-bold uppercase tracking-[-0.025em] text-text-primary"
       >
         <span aria-hidden="true">PRO</span>
         <span

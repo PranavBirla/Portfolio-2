@@ -43,7 +43,10 @@ export function MediaFrame({
   }
 
   return (
-    <picture className={cn('block w-full overflow-hidden', className)}>
+    <picture
+      className={cn('block w-full overflow-hidden', className)}
+      style={{ aspectRatio }}
+    >
       {asset.avifSrcSet ? (
         <source type="image/avif" srcSet={asset.avifSrcSet} sizes={sizes} />
       ) : null}
@@ -61,6 +64,7 @@ export function MediaFrame({
         style={{
           aspectRatio,
           objectPosition: asset.objectPosition ?? 'center',
+          objectFit: asset.objectFit ?? 'cover',
         }}
         className={cn('h-full w-full object-cover', imgClassName)}
       />

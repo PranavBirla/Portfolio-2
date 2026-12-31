@@ -66,3 +66,166 @@
 .animate-panel-reveal {
   animation: panel-reveal 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
+
+/* CSS-only light abstract artwork for the Products editorial showcase */
+.products-abstract-art {
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(circle at 50% 20%, rgba(255, 255, 250, 0.98), transparent 31%),
+    linear-gradient(145deg, #efe9dd 0%, #e6ded0 48%, #f3eee4 100%);
+}
+
+.products-art-base {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 12% 76%, rgba(216, 194, 174, 0.72), transparent 34%),
+    radial-gradient(ellipse at 88% 24%, rgba(205, 196, 220, 0.48), transparent 31%),
+    radial-gradient(ellipse at 72% 82%, rgba(232, 201, 179, 0.58), transparent 28%);
+}
+
+.products-art-surface {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+}
+
+.products-art-surface--one {
+  top: -34%;
+  left: -22%;
+  width: 70%;
+  height: 96%;
+  border-radius: 34% 66% 58% 42% / 48% 38% 62% 52%;
+  transform: rotate(-18deg);
+  background:
+    radial-gradient(ellipse at 72% 28%, rgba(255, 255, 252, 0.92), transparent 18%),
+    linear-gradient(125deg, rgba(255, 250, 238, 0.96) 8%, rgba(224, 214, 198, 0.82) 48%, rgba(195, 181, 164, 0.52) 100%);
+  box-shadow:
+    inset -28px -20px 54px rgba(158, 142, 126, 0.18),
+    inset 18px 20px 44px rgba(255, 255, 255, 0.72),
+    26px 28px 70px rgba(126, 115, 101, 0.12);
+  animation: products-art-drift-one 22s ease-in-out infinite alternate;
+}
+
+.products-art-surface--two {
+  top: -28%;
+  right: -18%;
+  width: 68%;
+  height: 82%;
+  border-radius: 62% 38% 48% 52% / 38% 56% 44% 62%;
+  transform: rotate(17deg);
+  background:
+    radial-gradient(ellipse at 28% 30%, rgba(255, 252, 246, 0.86), transparent 22%),
+    linear-gradient(150deg, rgba(232, 224, 211, 0.74) 5%, rgba(199, 191, 210, 0.56) 58%, rgba(181, 172, 196, 0.38) 100%);
+  box-shadow:
+    inset 24px 18px 48px rgba(255, 255, 255, 0.62),
+    inset -20px -16px 42px rgba(137, 126, 153, 0.12),
+    -22px 24px 64px rgba(137, 126, 153, 0.1);
+  animation: products-art-drift-two 26s ease-in-out infinite alternate;
+}
+
+.products-art-surface--three {
+  bottom: -42%;
+  left: -12%;
+  width: 72%;
+  height: 76%;
+  border-radius: 58% 42% 64% 36% / 42% 62% 38% 58%;
+  transform: rotate(12deg);
+  background:
+    radial-gradient(ellipse at 68% 22%, rgba(255, 248, 239, 0.82), transparent 19%),
+    linear-gradient(145deg, rgba(213, 194, 178, 0.64) 8%, rgba(236, 214, 198, 0.78) 50%, rgba(181, 169, 191, 0.42) 100%);
+  box-shadow:
+    inset 26px 22px 52px rgba(255, 255, 255, 0.48),
+    inset -22px -18px 46px rgba(159, 142, 126, 0.12),
+    20px -18px 58px rgba(170, 151, 134, 0.11);
+  animation: products-art-drift-three 24s ease-in-out infinite alternate;
+}
+
+.products-art-surface--four {
+  right: -12%;
+  bottom: -34%;
+  width: 62%;
+  height: 68%;
+  border-radius: 68% 32% 38% 62% / 44% 52% 48% 56%;
+  transform: rotate(-14deg);
+  background:
+    radial-gradient(ellipse at 32% 30%, rgba(255, 244, 235, 0.76), transparent 20%),
+    linear-gradient(155deg, rgba(238, 220, 205, 0.82) 12%, rgba(215, 188, 174, 0.64) 54%, rgba(188, 178, 202, 0.38) 100%);
+  box-shadow:
+    inset 20px 24px 48px rgba(255, 255, 255, 0.52),
+    inset -24px -18px 44px rgba(168, 139, 126, 0.12),
+    -18px -16px 60px rgba(168, 139, 126, 0.1);
+  animation: products-art-drift-four 28s ease-in-out infinite alternate;
+}
+
+.products-art-highlight {
+  position: absolute;
+  left: 31%;
+  top: 18%;
+  width: 38%;
+  height: 52%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.42), transparent 68%);
+  filter: blur(8px);
+  opacity: 0.72;
+}
+
+@keyframes products-art-drift-one {
+  to { transform: translate3d(2.5%, 1.5%, 0) rotate(-16deg) scale(1.025); }
+}
+
+@keyframes products-art-drift-two {
+  to { transform: translate3d(-2.5%, 1.8%, 0) rotate(19deg) scale(1.03); }
+}
+
+@keyframes products-art-drift-three {
+  to { transform: translate3d(2%, -1.5%, 0) rotate(14deg) scale(1.025); }
+}
+
+@keyframes products-art-drift-four {
+  to { transform: translate3d(-1.8%, -2%, 0) rotate(-16deg) scale(1.03); }
+}
+
+@media (max-width: 899px) {
+  .products-art-surface--one {
+    top: -20%;
+    left: -48%;
+    width: 92%;
+    height: 66%;
+  }
+
+  .products-art-surface--two {
+    top: -16%;
+    right: -50%;
+    width: 88%;
+    height: 58%;
+  }
+
+  .products-art-surface--three {
+    bottom: -22%;
+    left: -42%;
+    width: 92%;
+    height: 48%;
+  }
+
+  .products-art-surface--four {
+    right: -42%;
+    bottom: -20%;
+    width: 82%;
+    height: 44%;
+  }
+
+  .products-art-highlight {
+    left: 18%;
+    width: 64%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .products-art-surface {
+    animation: none;
+  }
+}

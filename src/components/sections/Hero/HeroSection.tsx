@@ -31,7 +31,7 @@ export function HeroSection() {
       // Reduced motion: keep final legible composition immediately with zero parallax
       mm.add(MOTION_QUERIES.reducedMotion, () => {
         gsap.set(
-          '[data-hero-type-line], [data-hero-portrait-img], [data-hero-meta-item]',
+          '[data-hero-type-line], [data-hero-portrait-img], [data-hero-meta-item], [data-hero-parallax="annotation"], [data-hero-parallax="accent"]',
           { clearProps: 'transform,opacity' },
         );
       });
@@ -131,13 +131,17 @@ export function HeroSection() {
           const typeEl = section.querySelector<HTMLElement>('[data-hero-parallax="type"]');
           const portraitEl = section.querySelector<HTMLElement>('[data-hero-parallax="portrait"]');
           const metaEl = section.querySelector<HTMLElement>('[data-hero-parallax="meta"]');
+          const annotationEl = section.querySelector<HTMLElement>(
+            '[data-hero-parallax="annotation"]',
+          );
+          const accentEl = section.querySelector<HTMLElement>('[data-hero-parallax="accent"]');
 
           if (!typeEl || !portraitEl || !metaEl) {
             return;
           }
 
-          const quickTypeX = gsap.quickTo(typeEl, 'x', { duration: 0.65, ease: EASE.editorial });
-          const quickTypeY = gsap.quickTo(typeEl, 'y', { duration: 0.65, ease: EASE.editorial });
+          const quickTypeX = gsap.quickTo(typeEl, 'x', { duration: 0.82, ease: EASE.editorial });
+          const quickTypeY = gsap.quickTo(typeEl, 'y', { duration: 0.82, ease: EASE.editorial });
           const quickPortraitX = gsap.quickTo(portraitEl, 'x', {
             duration: 0.75,
             ease: EASE.editorial,
@@ -148,6 +152,18 @@ export function HeroSection() {
           });
           const quickMetaX = gsap.quickTo(metaEl, 'x', { duration: 0.6, ease: EASE.editorial });
           const quickMetaY = gsap.quickTo(metaEl, 'y', { duration: 0.6, ease: EASE.editorial });
+          const quickAnnotationX = annotationEl
+            ? gsap.quickTo(annotationEl, 'x', { duration: 0.9, ease: EASE.editorial })
+            : null;
+          const quickAnnotationY = annotationEl
+            ? gsap.quickTo(annotationEl, 'y', { duration: 0.9, ease: EASE.editorial })
+            : null;
+          const quickAccentX = accentEl
+            ? gsap.quickTo(accentEl, 'x', { duration: 0.68, ease: EASE.editorial })
+            : null;
+          const quickAccentY = accentEl
+            ? gsap.quickTo(accentEl, 'y', { duration: 0.68, ease: EASE.editorial })
+            : null;
 
           let isVisible = true;
 
@@ -158,6 +174,10 @@ export function HeroSection() {
             quickPortraitY(0);
             quickMetaX(0);
             quickMetaY(0);
+            quickAnnotationX?.(0);
+            quickAnnotationY?.(0);
+            quickAccentX?.(0);
+            quickAccentY?.(0);
           };
 
           const handlePointerMove = (event: PointerEvent) => {
@@ -172,12 +192,16 @@ export function HeroSection() {
             const normalizedX = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
             const normalizedY = ((event.clientY - rect.top) / rect.height - 0.5) * 2;
 
-            quickTypeX(normalizedX * -18);
-            quickTypeY(normalizedY * -10);
+            quickTypeX(normalizedX * -52);
+            quickTypeY(normalizedY * -30);
             quickPortraitX(normalizedX * 7);
             quickPortraitY(normalizedY * 4);
             quickMetaX(normalizedX * 10);
             quickMetaY(normalizedY * 5);
+            quickAnnotationX?.(normalizedX * 34);
+            quickAnnotationY?.(normalizedY * 22);
+            quickAccentX?.(normalizedX * -22);
+            quickAccentY?.(normalizedY * -14);
           };
 
           const observer = new IntersectionObserver(
@@ -216,6 +240,26 @@ export function HeroSection() {
     >
       {/* Layer 1 (z-10): Oversized typography behind the portrait */}
       <HeroTypography />
+
+      <div
+        data-hero-parallax="annotation"
+        className="pointer-events-none absolute top-[38svh] left-[max(1.25rem,calc((100vw-1400px)/2+3.5rem))] z-[var(--z-hero-type)] hidden items-center gap-3 text-text-muted will-change-transform lg:flex"
+        aria-hidden="true"
+      >
+        <span className="h-px w-8 bg-border-strong" />
+        <span className="font-body text-[0.64rem] font-semibold uppercase tracking-[0.16em]">
+          System / Human
+        </span>
+      </div>
+
+      <div
+        data-hero-parallax="accent"
+        className="pointer-events-none absolute top-[31svh] right-[max(1.25rem,calc((100vw-1400px)/2+3.5rem))] z-[var(--z-hero-type)] hidden items-center gap-2 will-change-transform md:flex"
+        aria-hidden="true"
+      >
+        <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+        <span className="h-px w-10 bg-border-strong" />
+      </div>
 
       {/* Layer 2 (z-20): Transparent foreground portrait PNG */}
       <PortraitLayer />

@@ -9,7 +9,7 @@ export interface InterestBlockRendererProps {
 
 /**
  * Tactile miniature piano-key trigger sitting inline beside the Pianist interest.
- * Connects directly to OverlayContext piano state; piano engine & modal arrive in Phase 6.
+ * Connects directly to OverlayContext piano state to open the lazy-loaded PianoModal.
  */
 function PianoKeyTrigger({ onClick }: { onClick: () => void }) {
   return (
@@ -18,7 +18,7 @@ function PianoKeyTrigger({ onClick }: { onClick: () => void }) {
       data-cursor="button"
       data-piano-trigger="true"
       onClick={onClick}
-      aria-label="Open interactive piano (coming in Phase 6)"
+      aria-label="Open interactive piano"
       className="group inline-flex items-center gap-3 rounded-pill border border-border-strong bg-bg-primary py-1.5 pl-2 pr-3.5 text-text-primary transition-[border-color,background-color,transform] duration-200 hover:border-accent hover:bg-surface-card active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent"
     >
       {/* Tactile 3-white / 2-black miniature keys */}

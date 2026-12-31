@@ -9,7 +9,8 @@
   --color-text-primary: var(--color-text-primary);
   --color-text-muted: var(--color-text-muted);
   --color-border-muted: var(--color-border-muted);
-  --color-navy: var(--color-navy);
+  --color-royal: var(--color-royal);
+  --color-royal-surface: var(--color-royal-surface);
   --color-accent: var(--color-accent);
   --color-accent-ink: var(--color-accent-ink);
   --color-white: var(--color-white);
@@ -41,7 +42,8 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
-    scroll-behavior: smooth;
+    /* Programmatic nav jumps use src/lib/smoothScroll.ts so GSAP/ScrollTrigger never fights CSS smooth scroll */
+    scroll-behavior: auto;
     overflow-x: clip;
   }
 
@@ -120,8 +122,12 @@
 
   .font-display-tight {
     font-family: var(--font-display);
-    letter-spacing: -0.035em;
-    line-height: 0.96;
+    letter-spacing: -0.025em;
+    line-height: 1;
+  }
+
+  .font-hero-name {
+    font-family: 'Brogetta', 'Gued', ui-sans-serif, system-ui, sans-serif;
   }
 
   .text-eyebrow {
